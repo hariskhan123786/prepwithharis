@@ -3,6 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Installed-app mobile guard: if a phone browser has "Desktop site"
+   switched on for this origin, Chrome hands the installed app a wide
+   (~980px) desktop layout viewport and every mobile breakpoint is
+   skipped, so the app looks like the desktop site squeezed onto the
+   phone. Detect that case (touch phone, layout viewport far wider
+   than the physical screen), pin the viewport to the real screen
+   width, and tag <html> so the force-mobile CSS below applies the
+   phone layout no matter what width the browser reports. */
+(function(){
+  try{
+    var sw=window.screen&&window.screen.width?window.screen.width:0;
+    var iw=window.innerWidth||0;
+    var coarse=window.matchMedia&&window.matchMedia("(pointer: coarse)").matches;
+    var standalone=!!((window.matchMedia&&(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches))||window.navigator.standalone);
+    if(!coarse||!sw||sw>560) return;
+    var desktopViewport=iw>sw*1.35;
+    if(standalone||desktopViewport) document.documentElement.classList.add("force-mobile");
+    if(desktopViewport){
+      var meta=document.querySelector('meta[name="viewport"]');
+      if(meta) meta.setAttribute("content","width="+sw+", initial-scale=1, viewport-fit=cover");
+      /* Even if the browser keeps the wide desktop viewport, the
+         force-mobile CSS above keeps the single-column phone layout. */
+    }
+  }catch(e){/* never block first paint */}
+})();
+</script>
 <meta name="color-scheme" content="light">
 <meta name="description" content="PrepWithHaris by Haris Khan — HEC NSCT preparation with 2,400+ explained MCQs, Easy to Hard mixed practice, full 45+15 mock tests, rich subtopic guides, and your programme's Section II electives.">
 <meta name="robots" content="index, follow">
@@ -1308,6 +1335,81 @@ html.pwa-installed [data-install-app]{display:none!important}
   .bar i::after,.prep-bar i::after,.subject-bar i::after{animation:none!important}
   .ring-prog{transition:none!important}
 }
+
+/* ---------- v9: installed app always uses the phone layout ----------
+   html.force-mobile is set by the head guard when the installed app
+   (or a desktop-mode phone browser) reports a wide layout viewport.
+   These rules mirror the max-width breakpoints so the phone layout
+   applies even when those media queries never trigger. */
+html.force-mobile .wrap{padding:0 16px}
+html.force-mobile .menu-btn{display:grid;place-items:center}
+html.force-mobile .nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 16px 16px;box-shadow:var(--shadow)}
+html.force-mobile .nav-links.open{display:flex}
+html.force-mobile .nav-links button{text-align:left;padding:13px 12px;font-size:16px}
+html.force-mobile .nav-links button.lab-link{text-align:center;margin:6px 0}
+html.force-mobile .nav-links .btn{margin-top:6px}
+html.force-mobile .nav-links button.install-nav{display:flex;align-items:center;gap:9px;background:linear-gradient(120deg,#0b2a5e,#12408f);color:#fff;font-weight:800;margin:8px 0 2px;padding:14px 12px}
+html.force-mobile .nav-links button.install-nav svg{width:18px;height:18px}
+html.force-mobile .hero-grid{grid-template-columns:1fr;padding:42px 0 40px;gap:34px}
+html.force-mobile .hero h1{font-size:36px}
+html.force-mobile .hero .lede{font-size:16.5px}
+html.force-mobile .stats{grid-template-columns:repeat(2,1fr);max-width:none;gap:9px}
+html.force-mobile .hero-cta .btn{flex:1 1 auto}
+html.force-mobile .float-chip.fc4{display:none}
+html.force-mobile .hero-ring{display:none}
+html.force-mobile .bento{grid-template-columns:1fr}
+html.force-mobile .bento .wide{grid-column:span 1}
+html.force-mobile .courses-home{grid-template-columns:1fr}
+html.force-mobile .course-detail{position:static}
+html.force-mobile .course-row .bar{display:none}
+html.force-mobile .guide-grid{grid-template-columns:1fr}
+html.force-mobile .steps{grid-template-columns:1fr}
+html.force-mobile .founder{grid-template-columns:1fr;gap:28px;padding:24px 18px}
+html.force-mobile .founder-photo{width:min(400px,100%);margin:0 auto}
+html.force-mobile .course-grid{grid-template-columns:1fr}
+html.force-mobile .setup-grid{grid-template-columns:1fr}
+html.force-mobile .mock-layout{grid-template-columns:1fr}
+html.force-mobile .nav-grid{grid-template-columns:repeat(6,1fr)}
+html.force-mobile .result-hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+html.force-mobile .result-stats{justify-content:center}
+html.force-mobile .breakdown{grid-template-columns:1fr}
+html.force-mobile .dash-stats{grid-template-columns:1fr 1fr;gap:10px}
+html.force-mobile .auth-shell{grid-template-columns:1fr}
+html.force-mobile .auth-side{padding:26px 24px}
+html.force-mobile .auth-benefits,html.force-mobile .auth-side .side-foot{display:none}
+html.force-mobile .auth-card{padding:26px 22px 24px}
+html.force-mobile .oauth-row{grid-template-columns:1fr}
+html.force-mobile .readiness-stats{grid-template-columns:1fr 1fr;min-width:0}
+html.force-mobile .ring-wrap{margin:0 auto}
+html.force-mobile .prep-subjects{grid-template-columns:1fr}
+html.force-mobile .prep-panel{padding:20px 16px;border-radius:20px}
+html.force-mobile .prep-ring{margin:0 auto}
+html.force-mobile .prep-nums{grid-template-columns:1fr 1fr}
+html.force-mobile .chart-grid{grid-template-columns:1fr}
+html.force-mobile .admin-stats{grid-template-columns:1fr 1fr}
+html.force-mobile .program-grid{grid-template-columns:1fr}
+html.force-mobile .resource-grid{grid-template-columns:1fr}
+html.force-mobile .profile-grid{grid-template-columns:1fr}
+html.force-mobile .feature-grid{grid-template-columns:1fr}
+html.force-mobile .lab-banner{grid-template-columns:1fr;padding:28px 22px}
+html.force-mobile .lab-stats{grid-template-columns:1fr 1fr}
+html.force-mobile .lab-grid{grid-template-columns:1fr}
+html.force-mobile .score-hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+html.force-mobile .feedback-cols{grid-template-columns:1fr}
+html.force-mobile .diff-cards{grid-template-columns:1fr}
+html.force-mobile .mix-diff-grid{grid-template-columns:1fr}
+html.force-mobile .mix-diff-grid .mix-diff:last-child{grid-column:span 1}
+html.force-mobile .mix-builder{padding:24px 18px}
+html.force-mobile .foot-main{grid-template-columns:1fr;gap:28px;padding:44px 0 32px}
+html.force-mobile .page-head{padding:34px 0 6px}
+html.force-mobile .page-head h1{font-size:31px}
+html.force-mobile .card{padding:19px 17px}
+html.force-mobile .q-text{font-size:17px}
+html.force-mobile .q-card .q-text{font-size:18px}
+html.force-mobile .opt{padding:12px 13px;font-size:14.5px}
+html.force-mobile input,html.force-mobile select,html.force-mobile textarea{font-size:16px}
+html.force-mobile .session-top{top:78px}
+html.force-mobile .timer .tlabel{display:none}
 </style>
 <script type="application/ld+json">
 {
@@ -2929,8 +3031,18 @@ window.addEventListener("appinstalled",function(){
   toast("PrepWithHaris install ho gaya — home screen se kholo, bilkul app ki tarah.");
 });
 if("serviceWorker" in navigator&&!PWA_IN_IFRAME&&/^https?:$/.test(location.protocol)){
+  /* When a new service worker takes over an already-controlled page
+     (i.e. an update shipped), reload once so the installed app picks
+     up the fresh shell instead of running the cached one forever. */
+  var swHadController=!!navigator.serviceWorker.controller;
+  var swReloading=false;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){
+    if(swHadController&&!swReloading){ swReloading=true; window.location.reload(); }
+  });
   window.addEventListener("load",function(){
-    navigator.serviceWorker.register("sw.js").catch(function(){ /* preview/no SW file: site still works */ });
+    navigator.serviceWorker.register("sw.js").then(function(reg){
+      if(reg&&reg.update) reg.update().catch(function(){});
+    }).catch(function(){ /* preview/no SW file: site still works */ });
   });
 }
 function installPlatform(){

@@ -4,7 +4,7 @@
    caching the shell makes MCQs and guides work offline after first load.
    Strategy: navigations are network-first (fresh version when online,
    cached shell when offline); static assets are cache-first. */
-var CACHE = "prepwithharis-v8";
+var CACHE = "prepwithharis-v9";
 var SHELL = [
   "./",
   "./index.html",
