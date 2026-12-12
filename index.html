@@ -378,6 +378,16 @@ kbd{background:#eef2f8;border:1px solid var(--line);border-bottom-width:2px;bord
 .profile-menu button.pm-item.danger{color:var(--red)}
 .profile-menu button.pm-item.danger:hover{background:#fdecec;color:var(--red)}
 .pm-sep{display:block;border-top:1px solid #eef2f8;margin:7px 4px}
+/* Direct sign-out / switch-account buttons in the mobile menu, so signing
+   out never depends on discovering the profile dropdown. */
+.nav-account-actions{display:none}
+@media(max-width:1024px){
+  .nav-links .auth-area{flex-wrap:wrap}
+  .nav-account-actions{display:flex;gap:8px;width:100%;margin-top:8px}
+  .nav-account-actions .btn{flex:1;min-height:48px;font-size:15px}
+  .nav-links .auth-area .btn.signout{color:var(--red);border-color:#f3c2c2;background:#fff}
+  .nav-links .auth-area .btn.signout:hover{background:#fdecec;border-color:#f3c2c2;color:var(--red)}
+}
 .auth-wrap{max-width:980px;margin:0 auto;padding:40px 0 14px}
 .auth-shell{display:grid;grid-template-columns:.92fr 1.08fr;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-lg);overflow:hidden}
 .auth-side{background:var(--navy);color:#dbe7fb;padding:38px 34px;display:flex;flex-direction:column}
@@ -1572,6 +1582,11 @@ function closeProfileMenu(){
   if(menu) menu.hidden=true;
   if(chip) chip.setAttribute("aria-expanded","false");
 }
+function closeMobileNav(){
+  var nav=document.getElementById("navLinks"), btn=document.getElementById("menuBtn");
+  if(nav) nav.classList.remove("open");
+  if(btn) btn.setAttribute("aria-expanded","false");
+}
 function renderAuthArea(){
   var el=document.getElementById("authArea"); if(!el) return;
   var u=currentUser();
@@ -1588,8 +1603,13 @@ function renderAuthArea(){
         (u.isAdmin?'<button class="pm-item" role="menuitem" data-go="admin">Admin dashboard</button>':"")+
         '<button class="pm-item" role="menuitem" id="pmSync">Sync now</button>'+
         '<span class="pm-sep" aria-hidden="true"></span>'+
-        '<button class="pm-item danger" role="menuitem" id="pmLogout">Log out</button>'+
-      '</span></span>';
+        '<button class="pm-item" role="menuitem" id="pmSwitch">Switch account</button>'+
+        '<button class="pm-item danger" role="menuitem" id="pmLogout">Sign out</button>'+
+      '</span></span>'+
+      '<span class="nav-account-actions">'+
+        '<button class="btn ghost small" id="navSwitch">Switch account</button>'+
+        '<button class="btn ghost small signout" id="navSignout">Sign out</button>'+
+      '</span>';
     var chip=document.getElementById("userChip"), menu=document.getElementById("profileMenu");
     chip.addEventListener("click",function(e){
       e.stopPropagation();
@@ -1607,6 +1627,9 @@ function renderAuthArea(){
       });
     });
     document.getElementById("pmLogout").addEventListener("click",function(){ closeProfileMenu(); logoutUser(); });
+    document.getElementById("pmSwitch").addEventListener("click",function(){ closeProfileMenu(); switchAccount(); });
+    document.getElementById("navSignout").addEventListener("click",function(){ closeProfileMenu(); closeMobileNav(); logoutUser(); });
+    document.getElementById("navSwitch").addEventListener("click",function(){ closeProfileMenu(); closeMobileNav(); switchAccount(); });
   }else{
     el.innerHTML='<button class="btn ghost small" data-go="login">Sign in</button><button class="btn small" data-go="signup">Create account</button>';
   }
@@ -1915,15 +1938,23 @@ function fetchProfileAndData(opts){
 }
 function logoutUser(){
   var u=currentUser();
-  confirmModal("Log out of PrepWithHaris?",
+  confirmModal("Sign out of PrepWithHaris?",
     "You are signed in as "+(u?u.email:"")+". Your progress is saved in your cloud account and will be here when you sign back in — on any device. Guest practice on this device stays separate.",
-    "Log out",doLogout);
+    "Sign out",function(){ doLogout("home"); });
 }
-function doLogout(){
+function switchAccount(){
+  var u=currentUser();
+  confirmModal("Switch account?",
+    "You are signed in as "+(u?u.email:"")+". We will sign this account out — its progress stays saved in its cloud account — and open the sign-in page so you can sign in with a different account.",
+    "Switch account",function(){ doLogout("login"); });
+}
+function doLogout(dest){
   var finish=function(){
     clearSession(); switchStore(); renderAuthArea();
-    toast("Logged out. Your progress is saved in your cloud account.");
-    go("home");
+    toast(dest==="login"
+      ? "Signed out. Now sign in with the other account."
+      : "Signed out. Your progress is saved in your cloud account.");
+    go(dest||"home");
   };
   var done=syncDirty?syncNow():Promise.resolve(true);
   done.then(function(){
@@ -3772,9 +3803,13 @@ function renderAdmin(){
       '<span class="chip red">Admin only</span><h1 style="margin-top:14px">Access denied</h1>'+
       '<p class="sub">This area is only for the site owner. Admin access is granted in the database (profiles.is_admin) — it cannot be unlocked from the browser.'+
       (user?' You are signed in as <b>'+esc(user.email)+'</b>, which is not an admin account.':' Sign in with the owner account to continue.')+'</p>'+
-      '<div class="row-btns">'+(user?'<button class="btn" data-go="dashboard">Go to my dashboard</button>':'<button class="btn" data-go="login">Sign in</button>')+
+      '<div class="row-btns">'+(user?'<button class="btn" data-go="dashboard">Go to my dashboard</button><button class="btn ghost" id="admSwitch">Switch account</button><button class="btn ghost" id="admSignout" style="color:var(--red);border-color:#f3c2c2">Sign out</button>':'<button class="btn" data-go="login">Sign in</button>')+
       '<button class="btn ghost" data-go="home">Back to home</button></div>'+
       '</div></div></div>';
+    if(user){
+      document.getElementById("admSwitch").addEventListener("click",function(){ switchAccount(); });
+      document.getElementById("admSignout").addEventListener("click",function(){ logoutUser(); });
+    }
     return;
   }
   app.innerHTML='<div class="wrap"><div class="page-head"><h1>Admin dashboard</h1><p>Loading users from Supabase…</p></div></div>';
@@ -3907,7 +3942,7 @@ function renderProfile(){
   '<div style="flex:1;min-width:200px"><h3 style="font-size:21px">'+esc(user.name)+'</h3><p>'+esc(user.email)+' · '+esc(prog.name)+'</p>'+
   '<p style="font-size:13.5px">Member since '+new Date(user.createdAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})+' · '+store.attempted+' questions attempted'+(acc!==null?' · '+acc+'% accuracy':"")+' · '+store.sessions.length+' sessions</p>'+
   '<p style="font-size:13.5px;font-weight:800"><span class="sync-dot '+syncDotClass()+'" aria-hidden="true"></span>'+esc(saveStatusText())+'</p></div>'+
-  '<div class="row-btns" style="margin-top:0"><button class="btn small" data-go="dashboard">Dashboard</button><button class="btn ghost small" id="pfSync">Sync now</button><button class="btn ghost small" id="pfLogout">Log out</button></div></div>'+
+  '<div class="row-btns" style="margin-top:0"><button class="btn small" data-go="dashboard">Dashboard</button><button class="btn ghost small" id="pfSync">Sync now</button><button class="btn ghost small" id="pfSwitch">Switch account</button><button class="btn ghost small" id="pfLogout" style="color:var(--red);border-color:#f3c2c2">Sign out</button></div></div>'+
   '<div class="profile-grid">'+
     '<div class="setup-card"><h2>Computing programme</h2><p style="color:var(--muted);margin-bottom:16px;font-size:14.5px">Your 3 Section II electives (8.33% each), their guides, recommended practice and the 15 elective mock questions follow this choice. It is saved to your cloud profile.</p>'+
     '<div class="program-grid" style="grid-template-columns:1fr" id="pfPrograms">'+programCardsHTML(currentProgramId())+'</div></div>'+
@@ -3936,6 +3971,7 @@ function renderProfile(){
     });
   });
   document.getElementById("pfLogout").addEventListener("click",function(){ logoutUser(); });
+  document.getElementById("pfSwitch").addEventListener("click",function(){ switchAccount(); });
   document.getElementById("pfNameForm").addEventListener("submit",function(e){
     e.preventDefault();
     var name=document.getElementById("pfName").value.trim();
