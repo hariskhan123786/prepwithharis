@@ -1410,6 +1410,77 @@ html.force-mobile .opt{padding:12px 13px;font-size:14.5px}
 html.force-mobile input,html.force-mobile select,html.force-mobile textarea{font-size:16px}
 html.force-mobile .session-top{top:78px}
 html.force-mobile .timer .tlabel{display:none}
+
+/* ---------- v10: premium preparation panel ----------
+   Animated gradient bars with a travelling shine and a glowing tip,
+   milestone ticks at 25/50/75%, gradient ring with a rotating halo,
+   staggered card entrance and mastery level pills. */
+@keyframes prepAurora{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-46px,26px) scale(1.14)}100%{transform:translate(0,0) scale(1)}}
+@keyframes prepCardIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes prepNumIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes barFlow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes tipPulse{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#38bdf8) 34%,transparent),0 0 14px 3px color-mix(in srgb,var(--c,#38bdf8) 72%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--c,#38bdf8) 20%,transparent),0 0 20px 6px color-mix(in srgb,var(--c,#38bdf8) 85%,transparent)}}
+@keyframes haloSpin{to{transform:rotate(360deg)}}
+@keyframes levelGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+.prep-panel{border:1px solid rgba(125,211,252,.34);
+  background:radial-gradient(680px 320px at 94% -46px,rgba(56,189,248,.55),transparent 62%),radial-gradient(520px 300px at -10% 128%,rgba(245,197,66,.34),transparent 60%),radial-gradient(420px 260px at 46% 118%,rgba(52,211,153,.20),transparent 62%),linear-gradient(125deg,#07142e 0%,#0b2a5e 54%,#14479c 100%);
+  box-shadow:0 30px 64px rgba(8,22,48,.40),inset 0 1px 0 rgba(255,255,255,.16)}
+.prep-panel::before{content:"";position:absolute;width:460px;height:460px;border-radius:50%;right:-150px;top:-230px;pointer-events:none;
+  background:radial-gradient(circle,rgba(56,189,248,.42),rgba(56,189,248,0) 66%);animation:prepAurora 11s ease-in-out infinite}
+.prep-panel::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;left:-140px;bottom:-220px;pointer-events:none;
+  background:radial-gradient(circle,rgba(245,197,66,.34),rgba(245,197,66,0) 66%);animation:prepAurora 14s ease-in-out infinite reverse}
+.prep-panel>*{position:relative;z-index:1}
+.prep-level{display:inline-flex;align-items:center;gap:7px;margin-left:10px;padding:6px 13px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;vertical-align:middle;animation:levelGlow 3.2s ease-in-out infinite}
+.prep-level::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.lv-none{background:rgba(148,163,184,.20);color:#cbd5e1;border:1px solid rgba(148,163,184,.5)}
+.lv-beginner{background:rgba(251,113,133,.18);color:#fda4af;border:1px solid rgba(251,113,133,.55)}
+.lv-improving{background:rgba(245,197,66,.17);color:#fcd34d;border:1px solid rgba(245,197,66,.55)}
+.lv-strong{background:rgba(56,189,248,.18);color:#7dd3fc;border:1px solid rgba(56,189,248,.6)}
+.lv-exam{background:rgba(52,211,153,.20);color:#6ee7b7;border:1px solid rgba(52,211,153,.65)}
+.prep-ring{filter:drop-shadow(0 14px 30px rgba(2,10,28,.5))}
+.prep-ring .ring-prog{filter:drop-shadow(0 0 10px rgba(56,189,248,.75)) drop-shadow(0 0 20px rgba(245,197,66,.35));transition:stroke-dashoffset 1.6s cubic-bezier(.16,1,.3,1)}
+.ring-halo{transform-box:fill-box;transform-origin:center;animation:haloSpin 26s linear infinite;opacity:.85}
+.prep-num{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 26px rgba(2,10,28,.26);transition:transform .2s ease,border-color .2s ease,background .2s ease;animation:prepNumIn .65s cubic-bezier(.16,1,.3,1) both}
+.prep-num::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#38bdf8,#34d399,#f5c542);background-size:200% 100%;animation:barFlow 4.5s linear infinite}
+.prep-num:nth-child(1){animation-delay:.05s}.prep-num:nth-child(2){animation-delay:.13s}.prep-num:nth-child(3){animation-delay:.21s}
+.prep-num:nth-child(4){animation-delay:.29s}.prep-num:nth-child(5){animation-delay:.37s}.prep-num:nth-child(6){animation-delay:.45s}
+.prep-num:hover{transform:translateY(-3px);border-color:rgba(125,211,252,.65);background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.08))}
+.prep-num:active{transform:translateY(-1px) scale(.99)}
+.prep-subjects{gap:12px 22px}
+.prep-sub{position:relative;padding:13px 15px 12px;border-radius:17px;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 24px rgba(2,10,28,.22);animation:prepCardIn .7s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0ms)}
+.prep-sub::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:99px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 45%,#ffffff));box-shadow:0 0 12px color-mix(in srgb,var(--c) 75%,transparent)}
+.prep-sub:hover{transform:translateY(-3px);background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.07));border-color:color-mix(in srgb,var(--c) 62%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 32px rgba(2,10,28,.34),0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
+.prep-sub:active{transform:translateY(-1px) scale(.995)}
+.prep-mastery{display:inline-flex;align-items:center;gap:5px;padding:2.5px 9px;border-radius:999px;font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.prep-mastery::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.prep-bar{height:13px;margin:9px 0 8px;overflow:visible;background-color:rgba(255,255,255,.13);
+  background-image:linear-gradient(90deg,transparent calc(25% - 1px),rgba(255,255,255,.5) calc(25% - 1px),rgba(255,255,255,.5) 25%,transparent 25%),linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.5) calc(50% - 1px),rgba(255,255,255,.5) 50%,transparent 50%),linear-gradient(90deg,transparent calc(75% - 1px),rgba(255,255,255,.5) calc(75% - 1px),rgba(255,255,255,.5) 75%,transparent 75%),repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),rgba(255,255,255,.14) calc(10% - 1px),rgba(255,255,255,.14) 10%);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.42),inset 0 -1px 0 rgba(255,255,255,.12)}
+.prep-bar .cov{border-radius:99px;transition:width 1.35s cubic-bezier(.16,1,.3,1)}
+.prep-bar i{overflow:visible;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 82%,#06203f),var(--c),color-mix(in srgb,var(--c) 40%,#ffffff),var(--c));background-size:200% 100%;animation:barFlow 3.4s linear infinite;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 14px color-mix(in srgb,var(--c) 58%,transparent);transition:width 1.35s cubic-bezier(.16,1,.3,1)}
+.prep-bar i::after{border-radius:99px;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation-duration:2.2s}
+.prep-bar i.has-fill::before{content:"";position:absolute;right:-3px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffffff,color-mix(in srgb,var(--c) 55%,#ffffff) 55%,var(--c));animation:tipPulse 2.1s ease-in-out infinite;z-index:2}
+.prep-sub-pct{font-size:21px;text-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.bar{overflow:visible}
+.bar i,.subject-bar i{overflow:visible;background-size:200% 100%;animation:barFlow 3.8s linear infinite;transition:width 1.3s cubic-bezier(.16,1,.3,1)}
+.bar i::after,.subject-bar i::after{border-radius:99px;animation-duration:2.4s}
+.subject-bar{overflow:visible;height:12px}
+@media(max-width:640px){
+  .prep-panel{padding:22px 16px}
+  .prep-level{margin:10px 0 0}
+  .prep-ring{width:138px;height:138px;flex-basis:138px}
+  .prep-ring svg{width:138px;height:138px}
+  .prep-nums{gap:10px}
+  .prep-num{padding:13px 14px;border-radius:16px}
+  .prep-sub{padding:12px 13px 11px 16px;border-radius:16px}
+  .prep-sub-top{flex-wrap:wrap}
+  .prep-sub-pct{font-size:19px}
+  .prep-bar{height:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .prep-panel::before,.prep-panel::after,.prep-num,.prep-num::before,.prep-sub,.prep-bar i,.prep-bar i.has-fill::before,.bar i,.subject-bar i,.ring-halo,.prep-level{animation:none!important}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -1572,7 +1643,7 @@ html.force-mobile .timer .tlabel{display:none}
       <button data-go="dashboard">Dashboard</button>
       <button data-go="promptlab" class="lab-link">Prompt Lab</button>
       <button data-go="faq">FAQs</button>
-      <button class="install-nav" data-install-app type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Install app — phone par app ki tarah</button>
+      <button class="install-nav" data-install-app type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Install app — like a phone app</button>
       <span class="auth-area" id="authArea"></span>
     </nav>
   </div>
@@ -1635,7 +1706,7 @@ html.force-mobile .timer .tlabel{display:none}
     <div class="install-head">
       <img src="data:image/webp;base64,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" alt="" width="58" height="58">
       <div><h2 id="installTitle">Install PrepWithHaris</h2>
-      <p>Phone par app ki tarah — home screen se one tap, full-screen, aur MCQs/guides offline bhi khulte hain.</p></div>
+      <p>Like a real phone app — one tap from your home screen, full-screen, and MCQs and guides keep working offline.</p></div>
     </div>
     <div id="installBody"></div>
     <div class="row-btns">
@@ -2854,12 +2925,21 @@ function prepBarGradient(pct){
   if(pct>0) return "linear-gradient(90deg,#d97706,#f5c542)";
   return "linear-gradient(90deg,#64748f,#94a3b8)";
 }
+function masteryLevel(pct){
+  if(pct>=75) return {label:"Exam-ready",cls:"lv-exam"};
+  if(pct>=50) return {label:"Strong",cls:"lv-strong"};
+  if(pct>=25) return {label:"Improving",cls:"lv-improving"};
+  if(pct>0) return {label:"Beginner",cls:"lv-beginner"};
+  return {label:"Not started",cls:"lv-none"};
+}
 function prepSubjectHTML(x,idx){
   var c=x.course, p=x.p;
-  var delay=Math.min(idx||0,9)*70;
-  return '<div class="prep-sub" style="--c:'+(c.color||"#38bdf8")+'"><div class="prep-sub-top"><b>'+esc(c.name)+' <span class="w">'+x.weight+' of paper</span></b>'+
+  var delay=Math.min(idx||0,9)*80;
+  var lv=masteryLevel(p.prepared);
+  return '<div class="prep-sub" style="--c:'+(c.color||"#38bdf8")+';--d:'+delay+'ms"><div class="prep-sub-top"><b>'+esc(c.name)+' <span class="w">'+x.weight+' of paper</span></b>'+
+    '<span class="prep-mastery '+lv.cls+'">'+lv.label+'</span>'+
     '<span class="prep-sub-pct"><span data-count-up="'+p.prepared+'" data-count-suffix="%">'+p.prepared+'%</span> <small>prepared</small></span></div>'+
-    '<div class="prep-bar" role="img" aria-label="'+esc(c.name)+': '+p.prepared+' percent prepared, '+p.seen+' of '+p.total+' MCQs solved"><span class="cov" data-w="'+p.pct+'" style="width:0;transition-delay:'+delay+'ms"></span><i data-w="'+p.prepared+'" style="width:0;transition-delay:'+delay+'ms;--sd:'+(delay/1000)+'s"></i></div>'+
+    '<div class="prep-bar" role="img" aria-label="'+esc(c.name)+': '+p.prepared+' percent prepared ('+lv.label+'), '+p.seen+' of '+p.total+' MCQs solved"><span class="cov" data-w="'+p.pct+'" style="width:0;transition-delay:'+delay+'ms"></span><i class="'+(p.prepared>0?"has-fill":"")+'" data-w="'+p.prepared+'" style="width:0;transition-delay:'+delay+'ms;--sd:'+(delay/1000)+'s"></i></div>'+
     '<div class="prep-sub-meta"><span>Solved <b>'+p.seen+'/'+p.total+'</b> · Correct <b>'+p.mastered+'</b> · Accuracy <b>'+(p.accuracy===null?"—":p.accuracy+"%")+'</b></span>'+
     '<button type="button" data-prep-practice="'+c.id+'">Practise →</button></div></div>';
 }
@@ -2869,13 +2949,13 @@ function prepPanelHTML(opts){
   var ringC=2*Math.PI*64;
   var started=s.attempted>0;
   return '<section class="prep-panel" aria-label="My preparation progress">'+
-    '<span class="prep-kicker"><i aria-hidden="true"></i>'+(opts.kicker||"My preparation · live")+'</span>'+
-    '<h2>'+(opts.title||(started?"Kitni preparation ho gayi hai?":"Your preparation starts here"))+'</h2>'+
+    '<span class="prep-kicker"><i aria-hidden="true"></i>'+(opts.kicker||"My preparation · live")+'</span><span class="prep-level '+masteryLevel(s.readiness).cls+'">'+masteryLevel(s.readiness).label+'</span>'+
+    '<h2>'+(opts.title||(started?"How prepared are you?":"Your preparation starts here"))+'</h2>'+
     '<p class="prep-sub">'+(opts.sub||(started
-      ? "Har subject ki preparation saamne hai — <b>dark bar</b> = jitne MCQs sahi solve kar liye, <b>halki bar</b> = jitne attempt kiye. Overall % paper ke weightage se banti hai: core <b>7.5%</b> each, electives <b>8.33%</b> each."
-      : "Abhi <b>0 MCQs</b> solve hue hain. Pehla practice session start karo — phir yahan har subject ki preparation % live update hogi, core <b>7.5%</b> each aur electives <b>8.33%</b> each ke weightage ke saath."))+'</p>'+
+      ? "Every subject, right in front of you — the <b>bright bar</b> is MCQs solved correctly, the <b>pale bar</b> is MCQs attempted. Ticks mark 25%, 50% and 75%. Your overall % follows the paper weightage: core subjects <b>7.5%</b> each, electives <b>8.33%</b> each."
+      : "You have solved <b>0 MCQs</b> so far. Start your first practice session and every subject's preparation % will update here live — core subjects <b>7.5%</b> each, electives <b>8.33%</b> each."))+'</p>'+
     '<div class="prep-top">'+
-      '<div class="prep-ring" role="img" aria-label="Overall preparation '+s.readiness+' percent"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="14"/><circle class="ring-prog" data-ring="'+s.readiness+'" data-ring-c="'+ringC.toFixed(1)+'" cx="75" cy="75" r="64" fill="none" stroke="url(#prepRingGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+ringC.toFixed(1)+'" stroke-dashoffset="'+ringC.toFixed(1)+'"/><defs><linearGradient id="prepRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#f5c542"/></linearGradient></defs></svg>'+
+      '<div class="prep-ring" role="img" aria-label="Overall preparation '+s.readiness+' percent"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="14"/><circle class="ring-halo" cx="75" cy="75" r="71" fill="none" stroke="rgba(125,211,252,.55)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/><circle class="ring-prog" data-ring="'+s.readiness+'" data-ring-c="'+ringC.toFixed(1)+'" cx="75" cy="75" r="64" fill="none" stroke="url(#prepRingGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+ringC.toFixed(1)+'" stroke-dashoffset="'+ringC.toFixed(1)+'"/><defs><linearGradient id="prepRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#34d399"/><stop offset="1" stop-color="#f5c542"/></linearGradient></defs></svg>'+
       '<div class="ring-center"><b><span data-count-up="'+s.readiness+'" data-count-suffix="%">'+s.readiness+'%</span></b><span>Overall preparation</span></div></div>'+
       '<div class="prep-nums">'+
         '<div class="prep-num"><b><span data-count-up="'+s.solved+'">'+s.solved.toLocaleString()+'</span> <small>/ '+s.total.toLocaleString()+'</small></b><span>MCQs solved</span></div>'+
@@ -2892,7 +2972,7 @@ function prepPanelHTML(opts){
     '<button class="btn ghost prep-ghost-btn" data-go="mock">Take a mock</button>'+
     '<button class="btn ghost prep-ghost-btn" type="button" data-share-progress><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.6 6.8-3.2M8.6 13.4l6.8 3.2"/></svg>Share progress</button>'+
     '<button class="btn ghost prep-ghost-btn" type="button" data-install-app><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Install app</button>'+
-    '<span class="note">'+(user?"Saved to your cloud account — har answer ke baad sync ho jata hai.":"Guest progress is on this device — account banao to cloud sync ke liye.")+'</span></div>'+
+    '<span class="note">'+(user?"Saved to your cloud account — it syncs after every answer.":"Guest progress stays on this device — create an account to sync it to the cloud.")+'</span></div>'+
   '</section>';
 }
 function bindPrepPanel(root){
@@ -2919,7 +2999,7 @@ function countUp(el){
   var suffix=el.getAttribute("data-count-suffix")||"";
   function fmt(v){ return Math.round(v).toLocaleString()+suffix; }
   if(prefersReduced()||target<=0){ el.textContent=fmt(target); return; }
-  var dur=1000,t0=null;
+  var dur=1450,t0=null;
   function step(ts){
     if(!t0) t0=ts;
     var k=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-k,3);
@@ -2990,15 +3070,15 @@ function settleAllProgress(){
 function shareProgress(){
   var s=prepSummary();
   var text=s.solved>0
-    ? "Meri NSCT preparation PrepWithHaris par "+s.readiness+"% ho gayi hai — "+s.solved.toLocaleString()+" MCQs solved"+(s.accuracy!==null?", accuracy "+s.accuracy+"%":"")+"! Tum bhi practice karo:"
-    : "HEC NSCT ki preparation ke liye PrepWithHaris try karo — 2,493 MCQs with explanations, guides aur full mocks:";
+    ? "My NSCT preparation on PrepWithHaris is at "+s.readiness+"% — "+s.solved.toLocaleString()+" MCQs solved"+(s.accuracy!==null?", accuracy "+s.accuracy+"%":"")+"! Come and practise too:"
+    : "Try PrepWithHaris for HEC NSCT preparation — 2,493 MCQs with explanations, guides and full mocks:";
   var url="https://prepwithharis.vercel.app";
   if(navigator.share){
     navigator.share({title:"PrepWithHaris — NSCT Preparation",text:text,url:url}).catch(function(){});
     return;
   }
   var full=text+" "+url;
-  function done(){ toast("Progress copy ho gaya — kahin bhi paste karke share kar do."); }
+  function done(){ toast("Progress copied — paste it anywhere to share."); }
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(full).then(done,function(){ toast(full); });
   }else{
@@ -3028,7 +3108,7 @@ window.addEventListener("appinstalled",function(){
   deferredInstallPrompt=null;
   document.documentElement.classList.add("pwa-installed");
   closeInstallModal();
-  toast("PrepWithHaris install ho gaya — home screen se kholo, bilkul app ki tarah.");
+  toast("PrepWithHaris is installed — open it from your home screen, just like an app.");
 });
 if("serviceWorker" in navigator&&!PWA_IN_IFRAME&&/^https?:$/.test(location.protocol)){
   /* When a new service worker takes over an already-controlled page
@@ -3056,41 +3136,41 @@ function installPlatform(){
 function installStepsHTML(platform){
   function li(n,html){ return '<li><span class="n">'+n+'</span><span>'+html+'</span></li>'; }
   if(platform==="installed"){
-    return '<ol class="install-steps">'+li("✓","<b>Already installed.</b> Tum PrepWithHaris app se hi khol rahe ho — home screen wala icon use karo.")+'</ol>';
+    return '<ol class="install-steps">'+li("✓","<b>Already installed.</b> You are using the PrepWithHaris app right now — open it from the home-screen icon.")+'</ol>';
   }
   if(platform==="iframe"){
     return '<ol class="install-steps">'+
-      li(1,"Apne phone ke browser (Chrome/Safari) mein <b>prepwithharis.vercel.app</b> kholo.")+
-      li(2,"Wahan <b>Install app</b> button dabao — ya browser menu se <b>Install app / Add to Home screen</b> choose karo.")+
-      li(3,"Home screen par PrepWithHaris ka icon aa jayega, bilkul app ki tarah.")+'</ol>';
+      li(1,"Open <b>prepwithharis.vercel.app</b> in your phone browser (Chrome or Safari).")+
+      li(2,"Tap the <b>Install app</b> button there — or choose <b>Install app / Add to Home screen</b> from the browser menu.")+
+      li(3,"The PrepWithHaris icon will appear on your home screen, just like an app.")+'</ol>';
   }
   if(platform==="ios"){
     return '<ol class="install-steps">'+
-      li(1,"Safari ke neeche <b>Share</b> button dabao (square with up-arrow).")+
-      li(2,"List mein <b>Add to Home Screen</b> choose karo.")+
-      li(3,"<b>Add</b> dabao — PrepWithHaris home screen par app ki tarah aa jayega.")+'</ol>'+
-      '<p class="install-note">iPhone par yehi official tareeqa hai; ek dafa add ho jaye to full-screen khulta hai aur progress cloud se sync rehta hai.</p>';
+      li(1,"Tap the <b>Share</b> button at the bottom of Safari (the square with an up-arrow).")+
+      li(2,"Choose <b>Add to Home Screen</b> from the list.")+
+      li(3,"Tap <b>Add</b> — PrepWithHaris will sit on your home screen like an app.")+'</ol>'+
+      '<p class="install-note">This is the official way on iPhone; once added it opens full-screen and your progress keeps syncing from the cloud.</p>';
   }
   if(platform==="android"){
     if(deferredInstallPrompt){
       return '<ol class="install-steps">'+
-        li(1,"<b>Install now</b> dabao aur confirm karo.")+
-        li(2,"Home screen par icon aa jayega — one tap mein full-screen app, MCQs/guides offline bhi.")+'</ol>';
+        li(1,"Tap <b>Install now</b> and confirm.")+
+        li(2,"The icon lands on your home screen — one tap for the full-screen app, with MCQs and guides available offline.")+'</ol>';
     }
     return '<ol class="install-steps">'+
-      li(1,"Chrome ke upar-right <b>⋮ menu</b> kholo.")+
-      li(2,"<b>Install app</b> ya <b>Add to Home screen</b> choose karo.")+
-      li(3,"<b>Install</b> confirm karo — icon home screen par aa jayega.")+'</ol>';
+      li(1,"Open Chrome's <b>⋮ menu</b> at the top right.")+
+      li(2,"Choose <b>Install app</b> or <b>Add to Home screen</b>.")+
+      li(3,"Confirm <b>Install</b> — the icon will appear on your home screen.")+'</ol>';
   }
   if(deferredInstallPrompt){
     return '<ol class="install-steps">'+
-      li(1,"<b>Install now</b> dabao aur confirm karo.")+
-      li(2,"PrepWithHaris apni alag app window mein khulega — taskbar/dock se one click.")+'</ol>';
+      li(1,"Tap <b>Install now</b> and confirm.")+
+      li(2,"PrepWithHaris will open in its own app window — one click from your taskbar or dock.")+'</ol>';
   }
   return '<ol class="install-steps">'+
-    li(1,"Browser ke address bar ke right side <b>install icon</b> (monitor with down-arrow) dekho, ya <b>⋮ menu</b> kholo.")+
-    li(2,"<b>Install PrepWithHaris</b> choose karo.")+
-    li(3,"Phone par install karna hai to yehi site phone ke Chrome/Safari mein kholo aur <b>Install app</b> dabao.")+'</ol>';
+    li(1,"Look for the <b>install icon</b> (a monitor with a down-arrow) on the right of the address bar, or open the <b>⋮ menu</b>.")+
+    li(2,"Choose <b>Install PrepWithHaris</b>.")+
+    li(3,"To install it on your phone, open this site in Chrome or Safari on the phone and tap <b>Install app</b>.")+'</ol>';
 }
 function openInstallModal(){
   var platform=installPlatform();
@@ -3136,7 +3216,7 @@ document.getElementById("installGo").addEventListener("click",function(){
   promptEvent["prompt"](); /* BeforeInstallPromptEvent API — shows the browser install dialog */
   promptEvent.userChoice.then(function(choice){
     if(choice&&choice.outcome==="accepted"){
-      toast("Install ho raha hai — home screen par icon check karo.");
+      toast("Installing — check your home screen for the icon.");
     }
     closeInstallModal();
   }).catch(function(){ closeInstallModal(); });
