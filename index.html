@@ -30,7 +30,7 @@
   }catch(e){/* never block first paint */}
 })();
 </script>
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="description" content="PrepWithHaris by Haris Khan — HEC NSCT preparation with 2,400+ explained MCQs, Easy to Hard mixed practice, full 45+15 mock tests, rich subtopic guides, and your programme's Section II electives.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Haris Khan">
@@ -58,6 +58,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script>/* PrepWithHaris theme: saved choice, else phone/browser setting */
+(function(){try{var t=localStorage.getItem("prepwithharis-theme");
+if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}
+document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
 <style>
 :root{
   --bg:#f7f9fc; --surface:#ffffff; --ink:#0f2040; --ink2:#33415c; --muted:#64748f;
@@ -1481,6 +1486,71 @@ html.force-mobile .timer .tlabel{display:none}
 @media (prefers-reduced-motion:reduce){
   .prep-panel::before,.prep-panel::after,.prep-num,.prep-num::before,.prep-sub,.prep-bar i,.prep-bar i.has-fill::before,.bar i,.subject-bar i,.ring-halo,.prep-level{animation:none!important}
 }
+
+/* ---------- Dark theme (toggle in header) ---------- */
+.theme-btn{margin-left:auto;width:44px;height:44px;flex:0 0 auto;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:19px;line-height:1;display:grid;place-items:center}
+.theme-btn:hover{border-color:var(--blue);color:var(--blue-d)}
+.nav-links{margin-left:14px}
+@media(max-width:1024px){.theme-btn{margin-left:auto}.menu-btn{margin-left:8px}}
+html[data-theme="dark"]{color-scheme:dark;
+  --bg:#070d1a;--surface:#0e1729;--ink:#e9effc;--ink2:#c4d0e6;--muted:#95a6c2;
+  --line:#22314f;--blue:#5b8cff;--blue-d:#93b4ff;--blue-soft:#16294d;
+  --teal:#2dd4bf;--amber:#f5a623;--red:#f87171;--green:#4ade80;--navy:#0a1830;
+  --shadow:0 12px 34px rgba(0,0,0,.45);--shadow-lg:0 30px 70px rgba(0,0,0,.55)}
+html[data-theme="dark"] body{background:radial-gradient(900px 420px at 85% -80px,rgba(91,140,255,.14),transparent 60%),radial-gradient(760px 380px at -10% 240px,rgba(45,212,191,.09),transparent 60%),linear-gradient(180deg,#0a1327 0,var(--bg) 340px);color:var(--ink)}
+html[data-theme="dark"] header,html[data-theme="dark"] header.scrolled{background:rgba(9,16,32,.92)}
+html[data-theme="dark"] .hero{background:radial-gradient(640px 420px at 88% 0%,rgba(56,189,248,.16),transparent 62%),radial-gradient(560px 400px at 0% 100%,rgba(124,58,237,.14),transparent 60%),linear-gradient(180deg,#0c1730 0%,#0a1428 78%,var(--bg) 100%)}
+html[data-theme="dark"] .btn.ghost,html[data-theme="dark"] .menu-btn,html[data-theme="dark"] .nav-links,
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .stat,html[data-theme="dark"] .try-card,
+html[data-theme="dark"] .opt,html[data-theme="dark"] .course-strip button,html[data-theme="dark"] .course-rows,
+html[data-theme="dark"] .course-row,html[data-theme="dark"] .guide-card,html[data-theme="dark"] .step,
+html[data-theme="dark"] .founder,html[data-theme="dark"] .search input,html[data-theme="dark"] select.sel,
+html[data-theme="dark"] .filter-chips button,html[data-theme="dark"] .course-card,html[data-theme="dark"] .empty,
+html[data-theme="dark"] .key-list li,html[data-theme="dark"] .guide-end,html[data-theme="dark"] .setup-card,
+html[data-theme="dark"] .pills button,html[data-theme="dark"] .toggle-row,html[data-theme="dark"] .q-card,
+html[data-theme="dark"] .nav-grid button,html[data-theme="dark"] .review-item,html[data-theme="dark"] .dash-stat,
+html[data-theme="dark"] .modal,html[data-theme="dark"] .user-chip,html[data-theme="dark"] .profile-menu,
+html[data-theme="dark"] .auth-shell,html[data-theme="dark"] .auth-card,html[data-theme="dark"] .oauth-btn,
+html[data-theme="dark"] .form-field input,html[data-theme="dark"] .guest-sync,html[data-theme="dark"] .admin-stat,
+html[data-theme="dark"] .admin-card,html[data-theme="dark"] .admin-search,html[data-theme="dark"] .admin-user,
+html[data-theme="dark"] .admin-checking,html[data-theme="dark"] .program-card,html[data-theme="dark"] .resource-card,
+html[data-theme="dark"] .table-wrap,html[data-theme="dark"] .worked,html[data-theme="dark"] .inline-q,
+html[data-theme="dark"] .bookmark-btn,html[data-theme="dark"] .faq-item,html[data-theme="dark"] .scenario-card,
+html[data-theme="dark"] .diff-pill,html[data-theme="dark"] .diff-card,html[data-theme="dark"] .mix-builder,
+html[data-theme="dark"] .mix-diff,html[data-theme="dark"] .mix-scope button,html[data-theme="dark"] .card,
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea,
+html[data-theme="dark"] .guide-practice,html[data-theme="dark"] .auth-tabs,html[data-theme="dark"] .prompt-box
+{background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .founder{background:radial-gradient(560px 320px at 100% 0%,rgba(56,189,248,.14),transparent 60%),linear-gradient(180deg,#101c36,#0c1628)}
+html[data-theme="dark"] .course-row:hover,html[data-theme="dark"] .course-row.on{background:linear-gradient(90deg,var(--blue-soft),var(--surface))}
+html[data-theme="dark"] .opt .key,html[data-theme="dark"] kbd,html[data-theme="dark"] .q-text code,
+html[data-theme="dark"] .opt code,html[data-theme="dark"] .key-list code,html[data-theme="dark"] .bar,
+html[data-theme="dark"] .subject-bar,html[data-theme="dark"] .admin-bar-row .bar,html[data-theme="dark"] .legend i,
+html[data-theme="dark"] .score-pill,html[data-theme="dark"] .grade-pill,html[data-theme="dark"] .chip.grey,
+html[data-theme="dark"] .icon-badge,html[data-theme="dark"] .founder-tags span,html[data-theme="dark"] .pw-meter i
+{background:#182642;color:var(--ink2);border-color:var(--line)}
+html[data-theme="dark"] .opt.correct,html[data-theme="dark"] .explain.good,html[data-theme="dark"] .conn-test.ok,
+html[data-theme="dark"] .sync-banner.cloud,html[data-theme="dark"] .cloud-note,html[data-theme="dark"] .form-ok,
+html[data-theme="dark"] .chip.green,html[data-theme="dark"] .callout.example
+{background:#0d2b1d;border-color:#1d5c3a;color:#a7e8c8}
+html[data-theme="dark"] .opt.wrong,html[data-theme="dark"] .conn-test.bad,html[data-theme="dark"] .form-error,
+html[data-theme="dark"] .chip.red{background:#33151b;border-color:#6e2430;color:#f3c2c2}
+html[data-theme="dark"] .explain.bad,html[data-theme="dark"] .callout.trap,html[data-theme="dark"] .sync-banner.device,
+html[data-theme="dark"] .device-note,html[data-theme="dark"] .chip.amber
+{background:#2e2110;border-color:#6b4d1c;color:#f5d9a8}
+html[data-theme="dark"] .scenario-card .goal{background:#1d1b45;border-color:#3b3675;color:#c7d2fe}
+html[data-theme="dark"] .guide-table th{background:#16294d;color:var(--ink)}
+html[data-theme="dark"] .float-chip span{background:rgba(14,23,41,.94);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .auth-tabs button.on{background:#1b2c4f;color:var(--ink)}
+html[data-theme="dark"] .bookmark-btn.on{background:var(--blue-soft);color:var(--blue-d)}
+html[data-theme="dark"] .admin-skeleton{background:linear-gradient(100deg,#101c36 40%,#182642 50%,#101c36 60%);background-size:200% 100%}
+html[data-theme="dark"] .mix-diff.easy.on{background:linear-gradient(180deg,#0d2b1d,var(--surface))}
+html[data-theme="dark"] .mix-diff.medium.on{background:linear-gradient(180deg,#2e2110,var(--surface))}
+html[data-theme="dark"] .mix-diff.hard.on{background:linear-gradient(180deg,#33151b,var(--surface))}
+html[data-theme="dark"] .mix-diff.mixed.on{background:linear-gradient(180deg,#13264a,var(--surface))}
+html[data-theme="dark"] .mix-diff.adaptive.on{background:linear-gradient(180deg,#221a45,var(--surface))}
+html[data-theme="dark"] ::selection{background:#2c4a8a;color:#fff}
+html[data-theme="dark"] img{color-scheme:light}
 </style>
 <script type="application/ld+json">
 {
@@ -1633,6 +1703,7 @@ html.force-mobile .timer .tlabel{display:none}
       <span class="logo-mark" aria-hidden="true">H</span>
       <span><b>Prep<span>With</span>Haris</b><small>NSCT PREPARATION</small></span>
     </button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Dark / light theme">🌙</button>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <button data-go="home">Home</button>
@@ -6616,6 +6687,25 @@ window.addEventListener("hashchange",routeFromHash);
   else if(known.indexOf(parts[0])>-1) go(parts[0]);
   else go("home");
   initAuth();
+})();
+</script>
+<script>/* PrepWithHaris dark/light toggle */
+(function(){
+  var btn=document.getElementById("themeBtn"); if(!btn) return;
+  function sync(){
+    var dark=document.documentElement.getAttribute("data-theme")==="dark";
+    btn.textContent=dark?"☀️":"🌙";
+    btn.setAttribute("aria-pressed",dark?"true":"false");
+    btn.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");
+  }
+  btn.addEventListener("click",function(){
+    var dark=document.documentElement.getAttribute("data-theme")==="dark";
+    var next=dark?"light":"dark";
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem("prepwithharis-theme",next);}catch(e){}
+    sync();
+  });
+  sync();
 })();
 </script>
 </body>
